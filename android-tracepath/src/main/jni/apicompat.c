@@ -57,7 +57,7 @@ jclass getJavaClass(JNIEnv* env) {
 JNIEXPORT void JNICALL nativeInit(JNIEnv * env, jobject thiz) {
     LOGD("nativeInit enter.");
     callback2Java.jniEnv = env;
-    callback2Java.jObject = thiz;
+    callback2Java.jObject = (*env)->NewGlobalRef(env, thiz);
 
     jclass jClass = (*env)->GetObjectClass(env, thiz);
 
